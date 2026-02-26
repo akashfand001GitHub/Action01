@@ -1,0 +1,43 @@
+name: ETL Pipeline Demo
+
+on:
+    push:
+        branches:
+        - main
+
+jobs:
+    extract-data-job:
+        runs-on: ubuntu-latest
+        steps:
+            - name: checkout code
+              uses: actions/checkout@v2
+
+            - name: run extract.py
+              run: python extract.py
+
+    transfrom-data-jobs:
+        runs-on: ubuntu-latest
+        steps:
+            - name: checkout code 
+              uses: actions/checkout@v2
+
+            - name: run transfrom.py
+              run: python transfrom.py
+    
+    load-data-jobs:
+        runs-on: ubuntu-latest
+        steps:
+            - name: checkout code 
+              uses: actions/checkout@v2
+
+            - name: run transfrom.py
+              run: python transfrom.py
+
+
+
+
+
+
+
+
+
